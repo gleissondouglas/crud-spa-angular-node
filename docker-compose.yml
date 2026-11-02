@@ -46,6 +46,8 @@ services:
       dockerfile: Dockerfile
     container_name: crud_spa_frontend
     working_dir: /app
+    environment:
+      IS_DOCKER: "true"
     command: sh -c "npm install && npm start"
     ports:
       - "4200:4200"

@@ -1,56 +1,63 @@
+/* ==========================================================================
+   GLOBAL DESIGN TOKENS & APPLE BASE STYLES
+   ========================================================================== */
+
+:root {
+  --apple-bg: #000000;
+  --apple-surface: #161617;
+  --apple-surface-elevated: #1d1d1f;
+  --apple-border: rgba(255, 255, 255, 0.08);
+  --apple-border-hover: rgba(255, 255, 255, 0.16);
+  
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --apple-accent: #2997ff;
+  
+  --apple-text-primary: #f5f5f7;
+  --apple-text-secondary: #86868b;
+  --apple-text-tertiary: #6e6e73;
+  
+  --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f5f7fb;
-  color: #1f2937;
+  font-family: var(--apple-font);
+  background-color: var(--apple-bg);
+  color: var(--apple-text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
+  background-color: var(--apple-bg);
+  color: var(--apple-text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
 }
 
-button,
-input {
-  font: inherit;
+button, input, select, textarea {
+  font-family: inherit;
 }
 
-.container {
-  width: min(100% - 32px, 1000px);
-  margin: 0 auto;
+/* Minimalist Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
 }
-
-.card {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+::-webkit-scrollbar-track {
+  background: #000000;
 }
-
-.button {
-  display: inline-block;
-  border: 0;
-  border-radius: 8px;
-  background: #2563eb;
-  color: white;
-  padding: 10px 14px;
-  text-decoration: none;
-  cursor: pointer;
+::-webkit-scrollbar-thumb {
+  background: #2c2c2e;
+  border-radius: 4px;
 }
-
-.button.secondary {
-  background: #e5e7eb;
-  color: #111827;
-}
-
-.button.danger {
-  background: #dc2626;
-}
-
-.button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3c;
 }

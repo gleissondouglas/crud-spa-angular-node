@@ -1,0 +1,367 @@
+<!-- Barra de Navegação Apple Translúcida -->
+<header class="apple-header">
+  <div class="apple-header-inner">
+    <div class="brand">
+      <img src="/images/rotabus/logo.png" alt="RotaBus Logo" class="brand-icon" />
+      <span class="brand-name">RotaBus</span>
+    </div>
+
+    <nav class="nav-menu">
+      <a (click)="scrollTo('hero')" class="nav-item">Visão Geral</a>
+      <a (click)="scrollTo('showcase')" class="nav-item">Recursos</a>
+      <a (click)="scrollTo('bento')" class="nav-item">Detalhes</a>
+      <a (click)="scrollTo('waitlist')" class="nav-item">Acesso Beta</a>
+    </nav>
+
+    <div class="nav-cta-wrapper">
+      <button (click)="scrollTo('waitlist')" class="nav-cta-button">
+        Entrar na Lista VIP
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page-main">
+  <!-- 1. Hero Section (Estilo iPhone Pro Showcase) -->
+  <section id="hero" class="hero-section">
+    <div class="hero-ambient-light"></div>
+
+    <div class="hero-header-box">
+      <span class="apple-eyebrow">LANÇAMENTO EXCLUSIVO • UBERABA E REGIÃO</span>
+      <h1 class="hero-title">
+        RotaBus<span class="dot-accent">.</span>
+        <br />
+        <span class="text-gradient">O transporte da cidade no ritmo do seu tempo.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Rotas inteligentes, horários precisos e ônibus em tempo real. 
+        Tudo pensado para você nunca mais perder tempo esperando no ponto.
+      </p>
+
+      <!-- Captura Rápida de E-mail -->
+      <div class="hero-action-area">
+        <div class="hero-input-pill">
+          <input 
+            type="email" 
+            [(ngModel)]="heroEmail" 
+            placeholder="Digite seu e-mail para acesso antecipado" 
+            class="hero-email-field"
+            (keyup.enter)="submitHeroFast()"
+          />
+          <button (click)="submitHeroFast()" class="hero-cta-button">
+            Receber Acesso Beta →
+          </button>
+        </div>
+        <span class="hero-footnote">Vagas limitadas para o lote pioneiro de testes no iOS e Android.</span>
+      </div>
+    </div>
+
+    <!-- Mockup Realista de iPhone com Tela Inicial -->
+    <div class="hero-device-container">
+      <div class="iphone-titanium-frame">
+        <div class="iphone-dynamic-island"></div>
+        <div class="iphone-display">
+          <img src="/images/rotabus/hero-home.png" alt="Tela Principal do RotaBus" class="screen-image" />
+          <div class="iphone-screen-reflection"></div>
+        </div>
+      </div>
+      <div class="device-radial-shadow"></div>
+    </div>
+  </section>
+
+  <!-- 2. Statement / Quebra de Objeção -->
+  <section class="statement-strip">
+    <div class="site-container text-center">
+      <span class="section-badge">SEM SURPRESAS</span>
+      <h2 class="statement-quote text-gradient">
+        "Você já olhou para a rua sem saber se o ônibus tinha acabado de passar?
+        Com o RotaBus, a previsão exata está na sua mão antes de sair de casa."
+      </h2>
+      <p class="statement-body">
+        Projetado especificamente para as linhas de Uberaba — do Terminal Beija-Flor ao centro, passando por bairros, universidades e hospitais.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Showcase Interativo com Abas Apple (O Poder da SPA) -->
+  <section id="showcase" class="showcase-section">
+    <div class="site-container">
+      <div class="section-intro text-center">
+        <span class="section-badge">INTERFACE PENSADA NO USUÁRIO</span>
+        <h2 class="section-heading text-gradient">Desenhado para ser simples. Construído para ser ágil.</h2>
+        <p class="section-subtext">Clique nas opções abaixo para ver as telas reais do app em funcionamento.</p>
+      </div>
+
+      <!-- Segmented Control Apple (Pills com Blur) -->
+      <div class="apple-segmented-bar">
+        @for (tab of tabs; track tab.id) {
+          <button 
+            type="button" 
+            (click)="selectTab(tab)" 
+            class="segment-pill" 
+            [class.active]="activeTab.id === tab.id"
+          >
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+
+      <!-- Painel Interativo de Duas Colunas -->
+      <div class="showcase-glass-card">
+        <div class="showcase-copy">
+          <span class="showcase-pill-tag">{{ activeTab.eyebrow }}</span>
+          <h3 class="showcase-card-title">{{ activeTab.title }}</h3>
+          <p class="showcase-card-desc">{{ activeTab.description }}</p>
+
+          <div class="showcase-tiles-grid">
+            @for (h of activeTab.highlights; track h.title) {
+              <div class="tile-item">
+                <strong class="tile-title">{{ h.title }}</strong>
+                <span class="tile-desc">{{ h.desc }}</span>
+              </div>
+            }
+          </div>
+
+          <div class="showcase-footer-action">
+            <button (click)="scrollTo('waitlist')" class="apple-button-secondary">
+              Quero testar este recurso no Beta →
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-device-side">
+          <div class="iphone-titanium-frame medium">
+            <div class="iphone-dynamic-island"></div>
+            <div class="iphone-display">
+              <img [src]="activeTab.image" [alt]="activeTab.title" class="screen-image animated-switch" />
+              <div class="iphone-screen-reflection"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Bento Grid (Padrão Apple Keynote) -->
+  <section id="bento" class="bento-section">
+    <div class="site-container">
+      <div class="section-intro text-center">
+        <span class="section-badge">DETALHES QUE IMPORTAM</span>
+        <h2 class="section-heading text-gradient">Cada recurso focado no seu trajeto diário.</h2>
+      </div>
+
+      <div class="apple-bento-grid">
+        <!-- Bento 1: Comparador Multi-Rotas (Span 8) -->
+        <article class="bento-cell col-span-8">
+          <div class="bento-text-area">
+            <span class="bento-tag">Decisão Ágil</span>
+            <h3 class="bento-heading">Três opções avaliadas na hora.</h3>
+            <p class="bento-paragraph">
+              Recomendada, Mais Rápida ou Menos Caminhada. O app calcula conexões entre linhas e avisa qual trajeto economiza mais tempo.
+            </p>
+          </div>
+          <div class="bento-media-window">
+            <img src="/images/rotabus/route-options.png" alt="Comparação de rotas no RotaBus" />
+          </div>
+        </article>
+
+        <!-- Bento 2: Horários & Itinerário (Span 4) -->
+        <article class="bento-cell col-span-4">
+          <div class="bento-text-area">
+            <span class="bento-tag">Pontualidade</span>
+            <h3 class="bento-heading">Saiba a hora da saída.</h3>
+            <p class="bento-paragraph">
+              Linha do tempo clara com horário de partida nos terminais e estimativa exata da caminhada a pé até a parada.
+            </p>
+          </div>
+          <div class="bento-media-window crop-top">
+            <img src="/images/rotabus/route-timeline.png" alt="Linha do tempo do trajeto" />
+          </div>
+        </article>
+
+        <!-- Bento 3: Mapa ao Vivo (Span 4) -->
+        <article class="bento-cell col-span-4">
+          <div class="bento-text-area">
+            <span class="bento-tag">Tempo Real</span>
+            <h3 class="bento-heading">Ônibus na sua tela.</h3>
+            <p class="bento-paragraph">
+              Acompanhe a aproximação dos veículos pelas vias da cidade e saiba quando ele estiver virando a esquina.
+            </p>
+          </div>
+          <div class="bento-media-window crop-top">
+            <img src="/images/rotabus/live-map.jpg" alt="Mapa com ônibus em tempo real" />
+          </div>
+        </article>
+
+        <!-- Bento 4: Terminais & Conexões (Span 8) -->
+        <article class="bento-cell col-span-8 bento-horizontal">
+          <div class="bento-text-area">
+            <span class="bento-tag">Integração Urbana</span>
+            <h3 class="bento-heading">Terminal Beija-Flor, BRT Vetor e linhas de bairro conectados.</h3>
+            <p class="bento-paragraph">
+              O algoritmo conhece as integrações do transporte público de Uberaba. Você sabe exatamente onde desembarcar e qual veículo pegar em seguida sem pagar outra passagem.
+            </p>
+          </div>
+          <div class="bento-media-window crop-side">
+            <img src="/images/rotabus/route-calc.png" alt="Cálculo inteligente de rotas" />
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Seção de Conversão / Waitlist VIP -->
+  <section id="waitlist" class="waitlist-section">
+    <div class="site-container">
+      <div class="waitlist-card-surface">
+        <div class="waitlist-ambient-radial"></div>
+
+        @if (!submitSuccess) {
+          <div class="waitlist-intro text-center">
+            <span class="section-badge">ACESSO ANTECIPADO</span>
+            <h2 class="waitlist-heading text-gradient">Seja o primeiro a embarcar.</h2>
+            <p class="waitlist-subheading">
+              Cadastre-se para receber o convite exclusivo do beta fechado no iOS (TestFlight) e Google Play antes do lançamento oficial.
+            </p>
+          </div>
+
+          <form (ngSubmit)="submitWaitlist()" class="apple-form">
+            @if (errorMessage) {
+              <div class="form-feedback-error">
+                <span>{{ errorMessage }}</span>
+              </div>
+            }
+
+            <div class="form-row-duo">
+              <div class="form-field">
+                <label for="userName">Seu Nome</label>
+                <input 
+                  type="text" 
+                  id="userName" 
+                  [(ngModel)]="formName" 
+                  name="userName" 
+                  placeholder="Nome completo ou como prefere ser chamado" 
+                  class="apple-text-input"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="userEmail">Seu E-mail *</label>
+                <input 
+                  type="email" 
+                  id="userEmail" 
+                  [(ngModel)]="formEmail" 
+                  name="userEmail" 
+                  placeholder="exemplo@email.com" 
+                  class="apple-text-input"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row-duo">
+              <div class="form-field">
+                <label>Seu Smartphone</label>
+                <div class="apple-platform-toggle">
+                  <button 
+                    type="button" 
+                    (click)="formPlatform = 'ios'" 
+                    class="toggle-choice" 
+                    [class.selected]="formPlatform === 'ios'"
+                  >
+                     iPhone (iOS)
+                  </button>
+                  <button 
+                    type="button" 
+                    (click)="formPlatform = 'android'" 
+                    class="toggle-choice" 
+                    [class.selected]="formPlatform === 'android'"
+                  >
+                    🤖 Android
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="userCity">Sua Cidade</label>
+                <input 
+                  type="text" 
+                  id="userCity" 
+                  [(ngModel)]="formCity" 
+                  name="userCity" 
+                  placeholder="Uberaba - MG" 
+                  class="apple-text-input"
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="userLine">Qual linha de ônibus você mais usa no seu dia a dia? (Opcional)</label>
+              <input 
+                type="text" 
+                id="userLine" 
+                [(ngModel)]="formLine" 
+                name="userLine" 
+                placeholder="Exemplo: Linha 31 no Terminal Beija-Flor, Linha 100 ou BRT..." 
+                class="apple-text-input"
+              />
+            </div>
+
+            <div class="form-submit-container text-center">
+              <button type="submit" class="apple-primary-button" [disabled]="isSubmitting">
+                @if (isSubmitting) {
+                  <span>Enviando inscrição...</span>
+                } @else {
+                  <span>Garantir Meu Acesso Antecipado →</span>
+                }
+              </button>
+              <p class="privacy-note">🔒 Zero spam. Seus dados são utilizados exclusivamente para o envio do convite do beta.</p>
+            </div>
+          </form>
+        } @else {
+          <!-- Feedback de Confirmação no Estilo Apple -->
+          <div class="confirmation-panel text-center">
+            <div class="confirmation-icon">✓</div>
+            <h3 class="confirmation-title">Inscrição confirmada com sucesso!</h3>
+            <p class="confirmation-text">
+              Você já está na lista prioritária do RotaBus. Assim que a primeira versão de testes for liberada nas lojas, você receberá as instruções diretamente no seu e-mail.
+            </p>
+            <button (click)="resetWaitlist()" class="apple-button-secondary">
+              Cadastrar outro e-mail
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer Apple Discreto e Minimalista -->
+<footer class="apple-footer">
+  <div class="site-container footer-layout">
+    <div class="footer-top-row">
+      <div class="footer-brand-meta">
+        <img src="/images/rotabus/logo.png" alt="RotaBus" class="footer-mini-logo" />
+        <span class="footer-brand-name">RotaBus</span>
+        <span class="footer-tagline">Mobilidade Urbana Inteligente</span>
+      </div>
+
+      <nav class="footer-links">
+        <a (click)="scrollTo('hero')">Início</a>
+        <a (click)="scrollTo('showcase')">Recursos</a>
+        <a (click)="scrollTo('bento')">Detalhes</a>
+        <a (click)="scrollTo('waitlist')">Acesso VIP</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom-row">
+      <p class="footer-legal">
+        RotaBus © 2026. Todos os direitos reservados. Projeto acadêmico em arquitetura SPA (Single Page Application).
+      </p>
+      <div class="footer-location">
+        <span>Uberaba — Minas Gerais</span>
+      </div>
+    </div>
+  </div>
+</footer>
