@@ -1,4 +1,4 @@
-# 🚌 RotaBus — Showcase SPA (Padrão Apple) & Captura de Leads
+# 🚌 RotaBus — Showcase SPA
 
 Projeto desenvolvido em arquitetura **SPA (Single Page Application)** com design inspirado nas páginas de apresentação de produtos da **Apple**, destacando as funcionalidades do aplicativo de mobilidade urbana **RotaBus** (Uberaba - MG) com sistema de **captura de lista de espera (Waitlist)** integrado ao backend Node.js e banco de dados PostgreSQL.
 
@@ -6,7 +6,7 @@ Projeto desenvolvido em arquitetura **SPA (Single Page Application)** com design
 
 ## 🌟 Destaques do Projeto
 
-- **Landing Page no Padrão Apple (`/`)**:
+- **Landing Page (`/`)**:
   - Paleta Dark Mode OLED (`#000000`, superfícies em grafite `#161617` e acentos no azul Apple `#0071e3`).
   - Efeitos translúcidos (*Liquid Glass*) na barra superior com `backdrop-filter: blur(20px) saturate(180%)`.
   - Exibição limpa das telas do aplicativo em cards elegantes de alta definição.
