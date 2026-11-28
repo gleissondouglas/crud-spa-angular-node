@@ -9,12 +9,10 @@ Projeto desenvolvido em arquitetura **SPA (Single Page Application)** com design
 - **Landing Page no Padrão Apple (`/`)**:
   - Paleta Dark Mode OLED (`#000000`, superfícies em grafite `#161617` e acentos no azul Apple `#0071e3`).
   - Efeitos translúcidos (*Liquid Glass*) na barra superior com `backdrop-filter: blur(20px) saturate(180%)`.
-  - Molduras realistas de iPhone Titanium com Dynamic Island e acabamento em alta definição.
+  - Exibição limpa das telas do aplicativo em cards elegantes de alta definição.
   - **Showcase Interativo (O Poder da SPA)**: Segmented Control no estilo Apple que alterna dinamicamente entre comparador de rotas, itinerário passo a passo, mapa ao vivo e busca direta sem nenhum recarregamento de página.
-  - **Bento Grid**: Grid modular assimétrico de 12 colunas destacando os pontos fortes do app em Uberaba (Terminal Beija-Flor, Linha 31, BRT Vetor).
+  - **Bento Grid**: Grid modular assimétrico de 12 colunas com efeito parallax e iluminação interativa destacando os pontos fortes do app em Uberaba (Terminal Beija-Flor, Linha 31, BRT Vetor).
   - **Formulário VIP de Lista de Espera**: Captura de leads com seleção de plataforma (iOS / Android) conectada à API REST.
-- **Retrocompatibilidade com a Disciplina (`/produtos`)**:
-  - As rotas e endpoints do exemplo didático original foram 100% preservados para atender a qualquer teste de avaliação do professor.
 
 ---
 
@@ -34,7 +32,7 @@ Projeto desenvolvido em arquitetura **SPA (Single Page Application)** com design
        Navegador (Usuário / Professor)
                       |
                       | Angular 22 SPA (Single Page Application)
-                      | [ /: Showcase Apple RotaBus | /produtos: CRUD Original ]
+                      | [ /: Showcase Apple RotaBus ]
                       | HTTP / JSON REST
                       v
              Node.js + Express
@@ -42,7 +40,7 @@ Projeto desenvolvido em arquitetura **SPA (Single Page Application)** com design
                       | SQL (pg pool)
                       v
                  PostgreSQL
-             [ waitlist_leads | products ]
+             [ waitlist_leads ]
 ```
 
 ---
@@ -54,27 +52,25 @@ crud-spa-angular-node/
 ├── backend/
 │   ├── src/
 │   │   ├── routes/
-│   │   │   ├── waitlist.js      # Rotas REST da lista de espera do RotaBus
-│   │   │   └── products.js      # Rotas REST de Produtos (Original)
+│   │   │   └── waitlist.js      # Rotas REST da lista de espera do RotaBus (CRUD)
 │   │   ├── db.js                # Conexão Pool com PostgreSQL
 │   │   └── server.js            # Servidor Express
 │   ├── Dockerfile
 │   └── package.json
 │
 ├── db/
-│   └── init.sql                 # DDL do banco (tabelas waitlist_leads e products com seeds)
+│   └── init.sql                 # DDL do banco (tabela waitlist_leads com seeds)
 │
 ├── frontend/
 │   ├── public/
-│   │   └── images/rotabus/      # Mockups e capturas reais das telas do app
+│   │   ├── images/rotabus/      # Capturas reais das telas do app
+│   │   └── videos/              # Vídeo demonstrativo de fluxo
 │   ├── src/
 │   │   ├── app/
-│   │   │   ├── models/          # Tipagens TypeScript (WaitlistLead, Product)
-│   │   │   ├── services/        # Serviços HttpClient (WaitlistService, ProductService)
+│   │   │   ├── models/          # Tipagens TypeScript (WaitlistLead)
+│   │   │   ├── services/        # Serviços HttpClient (WaitlistService)
 │   │   │   ├── pages/
-│   │   │   │   ├── rotabus-landing/ # Landing Page oficial estilo Apple
-│   │   │   │   ├── product-list/
-│   │   │   │   └── product-form/
+│   │   │   │   └── rotabus-landing/ # Landing Page oficial estilo Apple
 │   │   │   ├── app.component.*
 │   │   │   └── app.routes.ts
 │   │   ├── styles.css           # Design tokens e base styles Apple
@@ -130,10 +126,7 @@ Acesse:
 
 | Rota no Navegador | Descrição |
 | :--- | :--- |
-| `/` | **Showcase Oficial do RotaBus** com estética Apple, mockups 3D, simulador e lista VIP |
-| `/produtos` | Listagem de produtos (CRUD didático original) |
-| `/produtos/novo` | Cadastro de produto |
-| `/produtos/:id/editar` | Edição de produto |
+| `/` | **Showcase Oficial do RotaBus** com estética Apple, telas reais do app, vídeo de demonstração, simulador e lista VIP |
 
 ---
 
@@ -144,13 +137,6 @@ Acesse:
 - `POST /api/waitlist` — Cadastra novo usuário na lista VIP
 - `PUT /api/waitlist/:id` — Atualiza status ou dados do inscrito
 - `DELETE /api/waitlist/:id` — Remove um inscrito
-
-### Produtos (Legado):
-- `GET /api/products`
-- `GET /api/products/:id`
-- `POST /api/products`
-- `PUT /api/products/:id`
-- `DELETE /api/products/:id`
 
 ---
 

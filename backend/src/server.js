@@ -1,6 +1,5 @@
 const express = require('express');
 const cors = require('cors');
-const productsRouter = require('./routes/products');
 const waitlistRouter = require('./routes/waitlist');
 
 const app = express();
@@ -13,7 +12,6 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'RotaBus API' });
 });
 
-app.use('/api/products', productsRouter);
 app.use('/api/waitlist', waitlistRouter);
 
 app.use((req, res) => {

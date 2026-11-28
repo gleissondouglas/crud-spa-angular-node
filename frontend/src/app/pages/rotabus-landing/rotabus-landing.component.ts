@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { WaitlistService } from '../../services/waitlist.service';
 
@@ -16,7 +15,7 @@ interface ShowcaseTab {
 @Component({
   selector: 'app-rotabus-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './rotabus-landing.component.html',
   styleUrl: './rotabus-landing.component.css'
 })
@@ -37,58 +36,61 @@ export class RotaBusLandingComponent {
   submitSuccess = false;
   errorMessage = '';
 
-  // Abas do Showcase Interativo (Estilo Keynote / Apple Showcase)
+  // Demo Video
+  demoVideoPlaying = true;
+
+  // Abas do Showcase Interativo
   tabs: ShowcaseTab[] = [
     {
+      id: 'voz',
+      label: 'Busca por Voz',
+      eyebrow: 'COMANDO NATURAL',
+      title: 'Fale seu destino como conversa no dia a dia.',
+      description: 'Diga apenas "Quero ir para a Uniube", o nome de um hospital ou uma praça conhecida. O RotaBus identifica o local mesmo sem você saber o endereço formal ou CEP.',
+      image: '/images/rotabus/busca-voz-uniube.jpg',
+      highlights: [
+        { title: 'Comando de voz direto', desc: 'Toque no microfone e fale o nome do bairro, ponto ou faculdade.' },
+        { title: 'Entendimento inteligente', desc: 'Reconhece expressões populares e pontos de referência de Uberaba.' },
+        { title: 'Opção de texto', desc: 'Prefere digitar? Alterne entre voz e digitação com apenas um toque.' }
+      ]
+    },
+    {
       id: 'rotas',
-      label: 'Comparar Rotas',
-      eyebrow: 'ESCOLHA INTELIGENTE',
-      title: 'Três opções de trajeto. A decisão é sua.',
-      description: 'O RotaBus analisa as linhas da cidade em tempo real e entrega três alternativas claras: a Recomendada, a Mais Rápida e a de Menor Caminhada. Sem suposições.',
-      image: '/images/rotabus/route-options.png',
+      label: 'Linhas & Destinos',
+      eyebrow: 'INFORMAÇÃO CLARA',
+      title: 'Opções avaliadas com tempo e trajeto exato.',
+      description: 'Veja na hora quais linhas atendem o seu destino, o tempo previsto de viagem e as referências de desembarque antes de sair de casa.',
+      image: '/images/rotabus/destinos-lista.jpg',
       highlights: [
-        { title: 'Classificação clara', desc: 'Identifique em segundos qual opção chega antes e qual exige menos trocas.' },
-        { title: 'Linhas integradas', desc: 'Conexões automáticas entre Linhas 26, 31, 100, 53 e BRT Vetor.' },
-        { title: 'Tempo real', desc: 'Estimativas calculadas com base nas viagens ativas da frota.' }
+        { title: 'Linhas integradas', desc: 'Informações de linhas como 105, 120 e integrações centrais.' },
+        { title: 'Tempo de deslocamento', desc: 'Estimativas calculadas para você não perder tempo no ponto.' },
+        { title: 'Ponto confirmado', desc: 'Indicação visual da parada para conferir o número e a calçada correta.' }
       ]
     },
     {
-      id: 'itinerario',
-      label: 'Horários & Itinerário',
-      eyebrow: 'PRECISÃO DE MINUTOS',
-      title: 'Saiba o momento certo de sair de casa.',
-      description: 'Chega de correr à toa para o ponto. Veja exatamente o tempo de caminhada a pé, a hora programada do primeiro ônibus e a previsão de chegada no seu destino.',
-      image: '/images/rotabus/route-timeline.png',
+      id: 'acessibilidade',
+      label: 'Áudio & Acessibilidade',
+      eyebrow: 'PARA TODOS',
+      title: 'Navegação por áudio pensada para quem tem pressa ou baixa visão.',
+      description: 'Com o recurso "Ouvir", o aplicativo lê em voz alta o que está na tela. Mais autonomia para idosos, pessoas com deficiência visual ou quem está andando na rua.',
+      image: '/images/rotabus/onboarding-acessivel.jpg',
       highlights: [
-        { title: 'Tempo até a parada', desc: 'Exemplo: 4 min de caminhada até o ponto da Linha 31.' },
-        { title: 'Saídas pontuais', desc: 'Horários reais de partida dos terminais e das estações.' },
-        { title: 'Passo a passo', desc: 'Cada etapa da viagem detalhada para você não se perder.' }
+        { title: 'Botão Ouvir nativo', desc: 'Narração de cada etapa do trajeto com um toque.' },
+        { title: 'Design de alto contraste', desc: 'Fontes nítidas e botões amplos, fáceis de tocar mesmo em movimento.' },
+        { title: 'Sem poluição visual', desc: 'Interface limpa, sem propagandas invasivas ou telas confusas.' }
       ]
     },
     {
-      id: 'mapa',
-      label: 'Ônibus no Mapa',
-      eyebrow: 'LOCALIZAÇÃO AO VIVO',
-      title: 'Acompanhe a aproximação em tempo real.',
-      description: 'Veja no mapa interativo onde o ônibus está circulando e quantos minutos faltam para encostar na sua parada. Tranquilidade na palma da mão.',
-      image: '/images/rotabus/live-map.jpg',
+      id: 'conta',
+      label: 'Acesso Rápido',
+      eyebrow: 'PRATICIDADE',
+      title: 'Login simplificado com Apple ou Google.',
+      description: 'Entre com sua conta preferida para salvar suas linhas frequentes e pontos favoritos. Seus trajetos salvos ficam sincronizados e acessíveis em qualquer aparelho.',
+      image: '/images/rotabus/login-seguro.jpg',
       highlights: [
-        { title: 'Tempo de chegada', desc: 'Avisos visuais diretos como "Linha 27 em 9 min".' },
-        { title: 'Pontos próximos', desc: 'Descubra as paradas mais convenientes ao seu redor.' },
-        { title: 'Referenciais urbanos', desc: 'Mapeamento com comércio, hospitais e praças da cidade.' }
-      ]
-    },
-    {
-      id: 'busca',
-      label: 'Busca Direta',
-      eyebrow: 'USABILIDADE LIMPA',
-      title: 'Para onde você quer ir hoje?',
-      description: 'Uma barra de busca feita para o uso real na correria do dia a dia. Digite um bairro, um ponto de referência ou o número da linha para ver o trajeto imediatamente.',
-      image: '/images/rotabus/hero-home.png',
-      highlights: [
-        { title: 'Busca inteligente', desc: 'Reconhece paradas, endereços e nomes populares de locais.' },
-        { title: 'Recentes e favoritos', desc: 'Acesso em um toque aos trajetos que você faz com frequência.' },
-        { title: 'Design focado', desc: 'Sem anúncios invasivos, sem poluição visual. Direto ao ponto.' }
+        { title: 'Acesso em 1 toque', desc: 'Login rápido com Apple ID ou Conta Google sem formulários longos.' },
+        { title: 'Trajetos favoritos', desc: 'Acesse instantaneamente a linha do trabalho, de casa ou da universidade.' },
+        { title: 'Recursos com áudio', desc: 'Opção de ouvir instruções até mesmo na tela de entrada.' }
       ]
     }
   ];
@@ -149,5 +151,42 @@ export class RotaBusLandingComponent {
     this.formName = '';
     this.formEmail = '';
     this.formLine = '';
+  }
+
+  toggleDemoVideo(video: HTMLVideoElement): void {
+    if (video.paused) {
+      video.play();
+      this.demoVideoPlaying = true;
+    } else {
+      video.pause();
+      this.demoVideoPlaying = false;
+    }
+  }
+
+  onCardTilt(event: MouseEvent): void {
+    const card = event.currentTarget as HTMLElement;
+    const rect = card.getBoundingClientRect();
+
+    // Posição do mouse relativa ao centro do card (−1 a +1)
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    const rotateX = -y * 10;   // inclinação vertical (máx 10°)
+    const rotateY =  x * 10;   // inclinação horizontal (máx 10°)
+
+    // Brilho sutil acompanha o cursor (efeito "reflexo de luz")
+    const glowX = (x + 0.5) * 100;
+    const glowY = (y + 0.5) * 100;
+
+    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    card.style.setProperty('--glow-x', `${glowX}%`);
+    card.style.setProperty('--glow-y', `${glowY}%`);
+    card.style.setProperty('--glow-opacity', '1');
+  }
+
+  onCardReset(event: MouseEvent): void {
+    const card = event.currentTarget as HTMLElement;
+    card.style.transform = '';
+    card.style.setProperty('--glow-opacity', '0');
   }
 }
