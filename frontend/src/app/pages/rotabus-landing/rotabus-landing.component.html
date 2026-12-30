@@ -1,410 +1,59 @@
-<!-- Barra de Navegação -->
-<header class="app-header">
-  <div class="app-header-inner">
-    <div class="brand" (click)="scrollTo('hero')">
-      <img src="/images/rotabus/logo.png" alt="RotaBus Logo" class="brand-icon" />
-      <span class="brand-name">RotaBus</span>
-      <span class="brand-badge">Uberaba</span>
-    </div>
-
-    <nav class="nav-menu">
-      <a (click)="scrollTo('hero')" class="nav-item">Início</a>
-      <a (click)="scrollTo('demo')" class="nav-item">Demonstração</a>
-      <a (click)="scrollTo('showcase')" class="nav-item">Recursos</a>
-      <a (click)="scrollTo('bento')" class="nav-item">Diferenciais</a>
-      <a (click)="scrollTo('waitlist')" class="nav-item">Lista de Espera</a>
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
+<header (keydown.escape)="menuOpen.set(false); menu.focus()">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio" (click)="menuOpen.set(false)"><img src="/images/rotabus/bus.svg" alt="" width="42" height="42">RotaBus</a>
+    <button #menu type="button" class="menu" aria-controls="links" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())" [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="menuOpen() ? 'M5 5L19 19M19 5L5 19' : 'M2 8H22M2 16H22'"/></svg>
+    </button>
+    <nav id="links" [class.open]="menuOpen()" (click)="menuOpen.set(false)" aria-label="Principal">
+      <a href="#demo">Como funciona</a>
+      <a href="#uberaba">Em Uberaba</a>
+      <a href="#acessibilidade">Acessibilidade</a>
     </nav>
+    <a class="cta small" href="#waitlist" (click)="menuOpen.set(false)">Quero testar <span aria-hidden="true">↗</span></a>
 
-    <div class="nav-cta-wrapper">
-      <button (click)="scrollTo('waitlist')" class="nav-cta-button">
-        Acompanhar Lançamento
-      </button>
-    </div>
   </div>
 </header>
-
-<main class="page-main">
-  <!-- 1. Hero Section -->
-  <section id="hero" class="hero-section">
-    <div class="hero-header-box">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>Em fase de testes em Uberaba - MG</span>
-      </div>
-
-      <h1 class="hero-title">
-        O ônibus certo em Uberaba,
-        <span class="hero-title-highlight">sem adivinhação.</span>
-      </h1>
-      <p class="hero-subtitle">
-        Consulte horários, encontre o ponto ideal e descubra trajetos apenas falando para onde quer ir. 
-        Do Terminal Beija-Flor ao campus da Uniube, planeje seu deslocamento com rapidez e precisão.
-      </p>
-
-      <!-- Captura Rápida de E-mail -->
-      <div class="hero-action-area">
-        <div class="hero-input-box">
-          <input 
-            type="email" 
-            [(ngModel)]="heroEmail" 
-            placeholder="Digite seu e-mail para testar primeiro" 
-            class="hero-email-field"
-            (keyup.enter)="submitHeroFast()"
-          />
-          <button (click)="submitHeroFast()" class="hero-cta-button">
-            Quero Testar Primeiro
-          </button>
+<main id="inicio" (click)="menuOpen.set(false)">
+  <section class="hero">
+    <div class="wrap intro">
+      <div class="copy">
+        <div class="city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Uberaba, MG</div>
+        <h1>Pra onde<br><span>você vai?<svg viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffca28" stroke="none" d="M1 18Q142 -10 337 9L339 14Q178 5 4 24Z"/></svg></span></h1>
+        <p>Fale ou digite seu destino. O RotaBus mostra qual ônibus pegar e onde descer em Uberaba.</p>
+        <div class="actions">
+          <a class="cta" href="#waitlist">Quero testar <span aria-hidden="true">→</span></a>
+          <a class="play" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5Z"/></svg>Ver demonstração</a>
         </div>
-        <span class="hero-footnote">Gratuito para passageiros. Notificamos você assim que a versão de testes abrir.</span>
+        <div class="note">Gratuito para passageiros · Em fase de testes</div>
       </div>
-    </div>
-
-    <!-- Tela Principal do App -->
-    <div class="hero-device-container">
-      <div class="hero-screen-card">
-        <img src="/images/rotabus/hero-inicio.jpg" alt="Tela Inicial do RotaBus" class="screen-image" />
+      <div class="scene">
+        <svg class="route" viewBox="0 0 680 680" aria-hidden="true">
+          <path id="line" d="M68 552L132 454Q144 436 126 420L69 369Q51 354 66 334L191 157Q207 135 232 150L486 326Q509 342 525 318L607 195" />
+          <use href="#line" />
+          <circle cx="68" cy="552" r="13"/><circle cx="133" cy="431" r="9"/><circle cx="107" cy="276" r="9"/><circle cx="502" cy="331" r="9"/>
+          <path class="pin" d="M607 197Q569 156 569 136a38 38 0 1 1 76 0Q645 156 607 197Z"/><circle cx="607" cy="136" r="13" stroke="none"/>
+        </svg>
+        <img class="bus" src="/images/rotabus/bus.svg" alt="">
+        <div class="phone"><img src="/images/rotabus/assistente-light.jpg" alt="Tela do assistente RotaBus com destinos recentes e opções para digitar ou falar." fetchpriority="high"></div>
+        <div class="voice" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>Quero ir para a Uniube</div>
       </div>
     </div>
   </section>
-
-  <!-- 2. Demo Video Section -->
-  <section id="demo" class="demo-section">
-    <div class="site-container">
-      <div class="demo-intro text-center">
-        <span class="section-tag">FLUXO DO APLICATIVO</span>
-        <h2 class="section-title">Veja o RotaBus em funcionamento</h2>
-        <p class="section-subtext">Sem menus complicados: o aplicativo foi construído para resolver seu trajeto em poucos toques.</p>
-      </div>
-
-      <div class="demo-video-wrapper">
-        <div class="demo-video-card">
-          <video
-            class="demo-video"
-            src="/videos/demo.mp4"
-            autoplay
-            muted
-            loop
-            playsinline
-            #demoVideo
-          ></video>
-          <div class="demo-video-overlay">
-            <button class="demo-play-btn" (click)="toggleDemoVideo(demoVideo)">
-              <span class="play-icon">{{ demoVideoPlaying ? '⏸' : '▶' }}</span>
-            </button>
-          </div>
-        </div>
-      </div>
+  <app-demo />
+  <section class="wrap local" id="uberaba">
+    <div><div class="kicker">Uberaba, Minas Gerais</div><h2>Do ponto de sempre a um lugar novo.</h2>
+    <p>Vai pra aula na Uniube ou tem consulta no Hospital São Marcos? Busque pelo nome do lugar e confira o endereço no mapa antes de sair.</p></div>
+    <figure><img src="/images/rotabus/destino-mapa.jpg" alt="Exemplo do app com o endereço da Praça Rui Barbosa, no Centro de Uberaba."></figure>
+  </section>
+  <section id="acessibilidade">
+    <div class="wrap local audio">
+      <div><div class="kicker">Acessibilidade</div><h2>Você também pode ouvir.</h2>
+      <p>O botão Ouvir lê as orientações em voz alta. Se preferir, acompanhe cada etapa por escrito e avance no seu ritmo.</p>
+      <a class="play" href="#demo">Experimentar na demonstração →</a></div>
+      <figure><img src="/images/rotabus/busca-voz-uniube.jpg" alt="Tela do RotaBus com as opções Falar, Digitar e Ouvir."></figure>
     </div>
   </section>
-
-  <!-- 3. Destaques Práticos (Sem frases de efeito genéricas) -->
-  <section class="features-summary-strip">
-    <div class="site-container">
-      <div class="features-summary-grid">
-        <div class="summary-card">
-          <div class="summary-icon">🎙️</div>
-          <h3 class="summary-title">Busca por Voz</h3>
-          <p class="summary-text">Fale "Quero ir para a Uniube" ou o nome de um hospital e veja as linhas certas sem precisar digitar.</p>
-        </div>
-
-        <div class="summary-card">
-          <div class="summary-icon">📍</div>
-          <h3 class="summary-title">Pontos e Terminais de Uberaba</h3>
-          <p class="summary-text">Integração com Terminal Beija-Flor, Terminal Oeste, linhas de bairro e paradas centrais.</p>
-        </div>
-
-        <div class="summary-card">
-          <div class="summary-icon">🔊</div>
-          <h3 class="summary-title">Acessibilidade Sonora</h3>
-          <p class="summary-text">Botão "Ouvir" nativo para leitura dos trajetos em voz alta, ideal para idosos ou pessoas com baixa visão.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Showcase Interativo -->
-  <section id="showcase" class="showcase-section">
-    <div class="site-container">
-      <div class="section-intro text-center">
-        <span class="section-tag">TELAS DO APLICATIVO</span>
-        <h2 class="section-title">Tudo o que você precisa antes de ir para o ponto</h2>
-        <p class="section-subtext">Clique nas abas abaixo para explorar os recursos da interface real do RotaBus.</p>
-      </div>
-
-      <!-- Abas de navegação -->
-      <div class="tab-selector-bar">
-        @for (tab of tabs; track tab.id) {
-          <button 
-            type="button" 
-            (click)="selectTab(tab)" 
-            class="tab-btn" 
-            [class.active]="activeTab.id === tab.id"
-          >
-            {{ tab.label }}
-          </button>
-        }
-      </div>
-
-      <!-- Painel de Detalhes da Tela Selecionada -->
-      <div class="showcase-content-card">
-        <div class="showcase-copy">
-          <span class="showcase-pill-tag">{{ activeTab.eyebrow }}</span>
-          <h3 class="showcase-card-title">{{ activeTab.title }}</h3>
-          <p class="showcase-card-desc">{{ activeTab.description }}</p>
-
-          <div class="showcase-tiles-grid">
-            @for (h of activeTab.highlights; track h.title) {
-              <div class="tile-item">
-                <strong class="tile-title">{{ h.title }}</strong>
-                <span class="tile-desc">{{ h.desc }}</span>
-              </div>
-            }
-          </div>
-
-          <div class="showcase-footer-action">
-            <button (click)="scrollTo('waitlist')" class="primary-ghost-btn">
-              Acompanhar o Lançamento →
-            </button>
-          </div>
-        </div>
-
-        <div class="showcase-device-side">
-          <div class="showcase-screen-card">
-            <img [src]="activeTab.image" [alt]="activeTab.title" class="screen-image animated-switch" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Bento Grid de Diferenciais -->
-  <section id="bento" class="bento-section">
-    <div class="site-container">
-      <div class="section-intro text-center">
-        <span class="section-tag">POR QUE USAR O ROTABUS</span>
-        <h2 class="section-title">Construído para quem usa ônibus todo dia</h2>
-        <p class="section-subtext">Detalhes focados nas vias, paradas e referências que os passageiros de Uberaba já conhecem.</p>
-      </div>
-
-      <div class="bento-grid">
-        <!-- Bento 1: Assistente por Voz (Span 8) -->
-        <article class="bento-cell col-span-8 bento-horizontal"
-          (mousemove)="onCardTilt($event)"
-          (mouseleave)="onCardReset($event)">
-          <div class="bento-text-area">
-            <span class="bento-tag">Inteligência Prática</span>
-            <h3 class="bento-heading">Av. Leopoldino de Oliveira e principais avenidas.</h3>
-            <p class="bento-paragraph">
-              Diga o nome do local e o assistente identifica a parada mais vantajosa, calculando o trajeto na hora para você não correr risco de perder a integração.
-            </p>
-          </div>
-          <div class="bento-media-window">
-            <img src="/images/rotabus/assistente-entendendo.jpg" alt="Assistente entendendo trajeto na Av. Leopoldino de Oliveira" />
-          </div>
-        </article>
-
-        <!-- Bento 2: Uniube e Estudantes (Span 4) -->
-        <article class="bento-cell col-span-4"
-          (mousemove)="onCardTilt($event)"
-          (mouseleave)="onCardReset($event)">
-          <div class="bento-text-area">
-            <span class="bento-tag">Para Estudantes</span>
-            <h3 class="bento-heading">"Quero ir para a Uniube"</h3>
-            <p class="bento-paragraph">
-              Sem precisar procurar o endereço do campus: diga o destino e veja as linhas diretas que deixam você perto do portão.
-            </p>
-          </div>
-          <div class="bento-media-window crop-top">
-            <img src="/images/rotabus/busca-voz-uniube.jpg" alt="Busca para a Uniube por comando de voz" />
-          </div>
-        </article>
-
-        <!-- Bento 3: Acessibilidade com Leitura Sonora (Span 4) -->
-        <article class="bento-cell col-span-4"
-          (mousemove)="onCardTilt($event)"
-          (mouseleave)="onCardReset($event)">
-          <div class="bento-text-area">
-            <span class="bento-tag">Inclusão Real</span>
-            <h3 class="bento-heading">Narração em áudio no botão "Ouvir".</h3>
-            <p class="bento-paragraph">
-              O aplicativo fala as opções de trajeto para passageiros com dificuldades visuais ou para quem prefere ouvir pelo fone de ouvido enquanto caminha.
-            </p>
-          </div>
-          <div class="bento-media-window crop-top">
-            <img src="/images/rotabus/onboarding-acessivel.jpg" alt="Acessibilidade com botão ouvir no RotaBus" />
-          </div>
-        </article>
-
-        <!-- Bento 4: Hospital São Marcos e Linhas (Span 8) -->
-        <article class="bento-cell col-span-8 bento-horizontal"
-          (mousemove)="onCardTilt($event)"
-          (mouseleave)="onCardReset($event)">
-          <div class="bento-text-area">
-            <span class="bento-tag">Paradas Validadas</span>
-            <h3 class="bento-heading">Hospital São Marcos, Linhas 105, 120 e Terminais.</h3>
-            <p class="bento-paragraph">
-              Confira referências antes de embarcar, tempo de viagem e o mapa do ponto para ter certeza de estar na calçada certa da Av. Santos Dumont ou do centro.
-            </p>
-          </div>
-          <div class="bento-media-window">
-            <img src="/images/rotabus/destinos-lista.jpg" alt="Linhas para o Hospital São Marcos" />
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Seção de Lista de Espera -->
-  <section id="waitlist" class="waitlist-section">
-    <div class="site-container">
-      <div class="waitlist-card-surface">
-        @if (!submitSuccess) {
-          <div class="waitlist-intro text-center">
-            <span class="section-tag">ACESSO ANTECIPADO</span>
-            <h2 class="waitlist-heading">Receba o convite de teste do RotaBus</h2>
-            <p class="waitlist-subheading">
-              Cadastre-se para experimentar a primeira versão do app no Android ou iPhone e ajudar a melhorar a mobilidade urbana de Uberaba.
-            </p>
-          </div>
-
-          <form (ngSubmit)="submitWaitlist()" class="app-form">
-            @if (errorMessage) {
-              <div class="form-feedback-error">
-                <span>{{ errorMessage }}</span>
-              </div>
-            }
-
-            <div class="form-row-duo">
-              <div class="form-field">
-                <label for="userName">Seu Nome</label>
-                <input 
-                  type="text" 
-                  id="userName" 
-                  [(ngModel)]="formName" 
-                  name="userName" 
-                  placeholder="Como você prefere ser chamado" 
-                  class="form-input"
-                  required
-                />
-              </div>
-
-              <div class="form-field">
-                <label for="userEmail">Seu E-mail *</label>
-                <input 
-                  type="email" 
-                  id="userEmail" 
-                  [(ngModel)]="formEmail" 
-                  name="userEmail" 
-                  placeholder="exemplo@email.com" 
-                  class="form-input"
-                  required
-                />
-              </div>
-            </div>
-
-            <div class="form-row-duo">
-              <div class="form-field">
-                <label>Seu Smartphone</label>
-                <div class="platform-toggle-group">
-                  <button 
-                    type="button" 
-                    (click)="formPlatform = 'ios'" 
-                    class="platform-choice-btn" 
-                    [class.selected]="formPlatform === 'ios'"
-                  >
-                    iPhone (iOS)
-                  </button>
-                  <button 
-                    type="button" 
-                    (click)="formPlatform = 'android'" 
-                    class="platform-choice-btn" 
-                    [class.selected]="formPlatform === 'android'"
-                  >
-                    Android
-                  </button>
-                </div>
-              </div>
-
-              <div class="form-field">
-                <label for="userCity">Sua Cidade</label>
-                <input 
-                  type="text" 
-                  id="userCity" 
-                  [(ngModel)]="formCity" 
-                  name="userCity" 
-                  placeholder="Uberaba - MG" 
-                  class="form-input"
-                />
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="userLine">Qual linha ou trajeto você mais utiliza no dia a dia? (Opcional)</label>
-              <input 
-                type="text" 
-                id="userLine" 
-                [(ngModel)]="formLine" 
-                name="userLine" 
-                placeholder="Exemplo: Linha 100, Terminal Beija-Flor, Uniube, Linha 31..." 
-                class="form-input"
-              />
-            </div>
-
-            <div class="form-submit-container text-center">
-              <button type="submit" class="submit-primary-btn" [disabled]="isSubmitting">
-                @if (isSubmitting) {
-                  <span>Enviando inscrição...</span>
-                } @else {
-                  <span>Garantir Meu Acesso Antecipado</span>
-                }
-              </button>
-              <p class="privacy-note">Zero propagandas. Seus dados são usados exclusivamente para o envio do convite de teste.</p>
-            </div>
-          </form>
-        } @else {
-          <!-- Confirmação -->
-          <div class="confirmation-panel text-center">
-            <div class="confirmation-icon">✓</div>
-            <h3 class="confirmation-title">Inscrição confirmada!</h3>
-            <p class="confirmation-text">
-              Você está na lista prioritária de testes do RotaBus. Assim que a primeira versão estiver pronta no Google Play e TestFlight, avisaremos você por e-mail.
-            </p>
-            <button (click)="resetWaitlist()" class="primary-ghost-btn">
-              Cadastrar outro e-mail
-            </button>
-          </div>
-        }
-      </div>
-    </div>
-  </section>
+  <app-waitlist />
 </main>
-
-<!-- Rodapé -->
-<footer class="app-footer">
-  <div class="site-container footer-layout">
-    <div class="footer-top-row">
-      <div class="footer-brand-meta">
-        <img src="/images/rotabus/logo.png" alt="RotaBus" class="footer-mini-logo" />
-        <span class="footer-brand-name">RotaBus</span>
-        <span class="footer-tagline">Transporte Inteligente para Uberaba</span>
-      </div>
-
-      <nav class="footer-links">
-        <a (click)="scrollTo('hero')">Início</a>
-        <a (click)="scrollTo('demo')">Demonstração</a>
-        <a (click)="scrollTo('showcase')">Recursos</a>
-        <a (click)="scrollTo('bento')">Diferenciais</a>
-        <a (click)="scrollTo('waitlist')">Lista de Espera</a>
-      </nav>
-    </div>
-
-    <div class="footer-bottom-row">
-      <p class="footer-legal">
-        RotaBus © 2026. Desenvolvido para facilitar o transporte coletivo em Uberaba - MG.
-      </p>
-      <div class="footer-location">
-        <span>Uberaba — Minas Gerais</span>
-      </div>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap bar"><a href="#inicio" class="brand"><img src="/images/rotabus/bus.svg" width="34" height="34" alt="">RotaBus</a><span>© 2026 RotaBus · Uberaba, MG</span><a href="#inicio">Voltar ao início ↑</a></div></footer>

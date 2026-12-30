@@ -1,63 +1,29 @@
-/* ==========================================================================
-   GLOBAL DESIGN TOKENS & APPLE BASE STYLES
-   ========================================================================== */
-
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
 :root {
-  --apple-bg: #000000;
-  --apple-surface: #161617;
-  --apple-surface-elevated: #1d1d1f;
-  --apple-border: rgba(255, 255, 255, 0.08);
-  --apple-border-hover: rgba(255, 255, 255, 0.16);
-  
-  --apple-blue: #0071e3;
-  --apple-blue-hover: #0077ed;
-  --apple-accent: #2997ff;
-  
-  --apple-text-primary: #f5f5f7;
-  --apple-text-secondary: #86868b;
-  --apple-text-tertiary: #6e6e73;
-  
-  --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  font-family: var(--apple-font);
-  background-color: var(--apple-bg);
-  color: var(--apple-text-primary);
+  --ink: #101b35;
+  --blue: #204ff2;
+  --ice: #f5f8ff;
+  --yellow: #ffca28;
+  font: 500 100%/1.5 Manrope, Arial, sans-serif;
+  background: var(--ice);
+  color: var(--ink);
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
-
-body {
-  margin: 0;
-  background-color: var(--apple-bg);
-  color: var(--apple-text-primary);
-  overflow-x: hidden;
-  min-height: 100vh;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-}
-
-/* Minimalist Dark Scrollbar */
-::-webkit-scrollbar {
-  width: 7px;
-}
-::-webkit-scrollbar-track {
-  background: #000000;
-}
-::-webkit-scrollbar-thumb {
-  background: #2c2c2e;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3c;
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, figure { margin: 0; }
+input, button, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #101b35; outline-offset: 4px; box-shadow: 0 0 0 4px #fff; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

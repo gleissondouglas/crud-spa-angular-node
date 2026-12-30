@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760">
+  <defs>
+    <pattern id="blocks" patternUnits="userSpaceOnUse" width="198" height="153">
+      <path fill="none" stroke="#fff" stroke-width="3.5" d="M0 2H198M0 39H198M0 74H198M0 114H198M2 0V153M64 0V74M128 0V74M82 74V153M143 74V153M164 2V39M37 114V153"/>
+    </pattern>
+    <pattern id="a" href="#blocks" patternTransform="rotate(-27)"/>
+    <pattern id="b" href="#blocks" patternTransform="rotate(18) scale(.88 1.06)"/>
+    <pattern id="c" href="#blocks" patternTransform="rotate(-9) scale(1.2 .85)"/>
+    <pattern id="d" href="#blocks" patternTransform="rotate(41) scale(.84 .91)"/>
+    <pattern id="e" href="#blocks" patternTransform="rotate(-58) scale(.85 1.14)"/>
+    <path id="north" d="M-10 339L223 219Q244 209 270 216L464 279Q510 294 566 262L749 154Q781 137 815 141L920 151"/>
+    <path id="south" d="M-10 561L135 542Q175 537 208 519L350 446Q388 426 435 447L636 539Q666 553 697 549L920 514"/>
+    <path id="west" d="M361 -10L263 184Q248 212 260 252L325 435Q334 462 313 497L151 778"/>
+    <path id="east" d="M556 778L634 577Q646 544 633 499L564 296Q553 263 537 234L418 -10"/>
+    <path id="river" d="M854 -30C848 95 745 80 735 210S813 369 771 445S688 521 724 621S825 704 787 790"/>
+    <g id="roads">
+      <use href="#north"/><use href="#south"/><use href="#west"/><use href="#east"/>
+      <path d="M-10 53L164 396Q179 425 199 436L311 499M113 -8L224 209L265 324Q274 348 298 360L404 418Q435 434 450 462L511 585Q528 620 557 631L920 744M-10 466L220 348Q243 336 262 336L562 305Q591 301 619 312L920 417M-10 730L201 619Q236 600 267 603L511 585Q550 582 579 568L920 364M668 -10L618 143Q604 179 624 212L693 325Q716 362 757 361L920 353M342 778L511 585M366 -10L451 167Q471 209 501 234L590 316M387 433L461 279M92 778L55 552"/>
+    </g>
+  </defs>
+  <rect width="900" height="760" fill="#e6edf7"/>
+  <path fill="url(#a)" d="M0 0H356L263 184Q248 212 260 252L325 435Q334 462 313 497L161 760H0Z"/>
+  <path fill="url(#b)" d="M356 0H423L537 234L556 268Q510 294 464 279L270 216L254 213L263 184Z"/>
+  <path fill="url(#e)" d="M423 0H900V149L815 141Q781 137 749 154L556 268L537 234Z"/>
+  <path fill="url(#c)" d="M254 213L270 216L464 279Q510 294 556 268L633 499L640 540L435 447Q388 426 350 446L329 458L325 435L260 252Z"/>
+  <path fill="url(#d)" d="M161 760L313 497Q324 479 329 458L350 446Q388 426 435 447L640 540L634 577L563 760Z"/>
+  <path fill="url(#b)" d="M556 268L749 154Q781 137 815 141L900 149V517L697 549Q666 553 640 540L633 499Z"/>
+  <path fill="url(#a)" d="M563 760L634 577L640 540Q666 553 697 549L900 517V760Z"/>
+  <g fill="#c0e6d6" stroke="#fff" stroke-width="3">
+    <path d="M-10 124L33 102Q43 97 51 109L88 183Q91 190 80 196L-10 243Z"/>
+    <path d="M104 16L166 -16L230 -16L193 54Q187 64 171 72L146 85Q139 89 135 81Z"/>
+    <path d="M152 269L217 236Q225 232 228 242L250 313Q253 322 243 326L195 350Z"/>
+    <path d="M520 25Q539 46 568 38T636 37L606 123Q593 155 570 148Q540 137 529 111L496 52Q489 40 504 22Z"/>
+    <path d="M827 253L897 274L879 324L842 314Q817 307 819 286Z"/>
+    <path d="M48 563L59 630Q61 644 46 648L-10 658V571Z"/>
+    <path d="M-15 743L142 657Q156 651 162 662L178 692Q182 701 173 712L131 771H-15Z"/>
+    <path d="M275 579L307 522Q315 508 329 516L362 536Q373 542 382 565L389 591L283 597Q265 598 275 579Z"/>
+    <path d="M479 631Q498 611 512 618L587 646L540 771H431L424 715Q422 692 440 674Z"/>
+    <path d="M817 561L912 544V663L858 676Q840 680 834 663L812 583Q808 569 817 561Z"/>
+  </g>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#fff" opacity=".6" stroke-width="2.5" d="M0 191Q43 168 53 116M162 280Q213 276 244 312M484 760Q483 708 546 674L578 669M506 42Q548 85 621 81M825 571Q880 578 851 648L900 633M311 520L333 590"/>
+    <use href="#river" stroke="#c0e6d6" stroke-width="57"/>
+    <use href="#river" stroke="#e2f3ec" stroke-width="39"/>
+    <use href="#river" stroke="#a9d6f7" stroke-width="32"/>
+    <use href="#roads" stroke="#d9e3f1" stroke-width="11"/>
+    <use href="#roads" stroke="white" stroke-width="8"/>
+    <g stroke="white" stroke-width="13">
+      <use href="#north"/><use href="#west"/><use href="#south"/><use href="#east"/>
+    </g>
+    <g stroke="#e1eaf6" stroke-width="2">
+      <use href="#north"/><use href="#west"/><use href="#south"/><use href="#east"/>
+    </g>
+    <g fill="#c0e6d6" stroke="white" stroke-width="8">
+      <circle cx="256" cy="213" r="15"/><circle cx="639" cy="540" r="13"/><circle cx="513" cy="586" r="10"/>
+    </g>
+  </g>
+</svg>

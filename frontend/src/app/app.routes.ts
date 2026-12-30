@@ -5,7 +5,7 @@ export const routes: Routes = [
   {
     path: '',
     component: RotaBusLandingComponent,
-    title: 'RotaBus — Mobilidade Urbana no Ritmo do Seu Tempo',
+    title: 'RotaBus — Ônibus e trajetos em Uberaba',
   },
   {
     path: '**',

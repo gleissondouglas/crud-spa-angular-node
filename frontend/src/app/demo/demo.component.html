@@ -1,0 +1,46 @@
+<section id="demo" aria-labelledby="demo-title">
+  <div class="layout">
+    <div>
+      <h2 id="demo-title">Experimente o RotaBus</h2>
+      <p>Escolha um destino em Uberaba e avance pela simulação. Você pode ouvir cada etapa.</p>
+      <div class="choices" role="group" aria-label="Escolha um destino">
+        @for (option of destinations; track option.name) {
+          <button type="button" [attr.aria-pressed]="option === destination" (click)="move(0, option)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            {{ option.name }}
+          </button>
+        }
+      </div>
+    </div>
+    <div class="preview">
+      <div class="row">
+        <span>Simulação · {{ step + 1 }} de {{ steps.length }}</span>
+        <button type="button" class="listen" (click)="listen()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+          {{ speaking() ? 'Parar' : 'Ouvir' }}
+        </button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h3>{{ steps[step] }} · {{ destination.name }}</h3>
+        <p class="phrase">{{ step === 0 ? '“' + instruction + '”' : instruction }}</p>
+      </div>
+      <svg class="route" viewBox="0 0 420 76" aria-hidden="true">
+        <path d="M12 56H110Q124 56 138 42L151 29Q164 16 180 16H270Q286 16 298 28L314 44Q326 56 342 56H408"/>
+        <path class="progress" pathLength="100" [attr.stroke-dashoffset]="100 - step * 50" d="M12 56H110Q124 56 138 42L151 29Q164 16 180 16H270Q286 16 298 28L314 44Q326 56 342 56H408"/>
+        <circle cx="12" cy="56" r="8" class="done"/>
+        <circle cx="210" cy="16" r="8" [class.done]="step >= 1"/>
+        <circle cx="408" cy="56" r="8" [class.done]="step >= 2"/>
+      </svg>
+      <div class="row controls">
+        <button type="button" [attr.aria-disabled]="step === 0" (click)="step > 0 && move(step - 1)">Voltar</button>
+        <button type="button" class="next" (click)="move((step + 1) % steps.length)">
+          {{ step === 2 ? 'Reiniciar' : 'Avançar' }}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+      @if (audioError()) {
+        <p role="status">Áudio indisponível neste navegador. Leia a instrução acima.</p>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+:host { display:block }
+section { background:#101b35; color:white; padding:clamp(56px,8vw,112px) 0; scroll-margin-top:84px }
+.layout { width:min(1180px,90%); margin:auto; display:grid; grid-template-columns:1fr 1.12fr; align-items:center; gap:7% }
+h2,h3,p { margin:0; color:inherit }
+h2 { font-size:clamp(2.1rem,4.6vw,4rem); font-weight:800; line-height:1.06; letter-spacing:-.035em; max-width:12ch }
+p { font-size:1.1rem; line-height:1.55; margin-top:20px; color:#c9d6f2; max-width:42ch }
+.choices { margin-top:30px; display:flex; flex-wrap:wrap; gap:10px }
+button { font:inherit; font-weight:700; color:inherit; background:none; border:1px solid transparent; border-radius:100px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:8px 16px }
+button:focus-visible { outline:3px solid #ffca28; outline-offset:4px }
+button[aria-disabled=true] { opacity:.65; cursor:default }
+.choices button { border-color:#697a9e }
+button:not([aria-disabled=true]):hover { background:#304573 }
+.choices [aria-pressed=true],.choices [aria-pressed=true]:hover { background:white; color:#153fc2; border-color:white }
+button svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round }
+.preview { padding:clamp(22px,3.4vw,46px); background:#192b52; border-radius:28px; border:1px solid #364d78 }
+.row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.row span { color:#c9d6f2; font-weight:600; font-size:.93rem }
+.listen { color:#ffda6a; padding-inline:8px }
+h3 { font-size:1rem; margin-top:22px; color:#bfceef }
+.phrase { font-size:clamp(1.28rem,2vw,1.7rem); letter-spacing:-.025em; font-weight:700; line-height:1.32; min-height:4em; margin-top:10px; color:white }
+.route { width:100%; display:block; margin:16px auto 30px; stroke:#7187b3; stroke-width:5; fill:none; stroke-linecap:round }
+.route circle { fill:#192b52 }
+.progress,.done { stroke:#ffca28 }
+.progress { stroke-dasharray:100; transition:stroke-dashoffset .55s ease }
+.controls button { border-color:#8194bc }
+.controls .next { background:#ffca28; color:#101b35; border-color:transparent; padding-inline:22px }
+.controls .next:hover { background:#ffdb70 }
+@media (max-width:800px) {
+  .layout { grid-template-columns:minmax(0,1fr); gap:32px; overflow-wrap:anywhere }
+  .row button, .choices button { min-width:0; max-width:100% }
+  button svg { flex-shrink:0 }
+  h2 { max-width:none }
+  .choices button, .controls button { font-size:.92rem; padding-inline:12px }
+  .phrase { min-height:5.3em }
+}
+@media (prefers-reduced-motion:reduce) { .progress { transition:none } }

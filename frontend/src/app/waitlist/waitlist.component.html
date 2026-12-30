@@ -1,0 +1,37 @@
+<section id="waitlist" aria-labelledby="waitlist-title" tabindex="-1">
+  <div class="layout">
+    <div>
+      <h2 id="waitlist-title">Quer testar o RotaBus?</h2>
+      <p>Entre na lista de espera. Vamos avisar por e-mail quando os testes em Uberaba estiverem abertos para o seu celular.</p>
+    </div>
+    <div>
+      <div role="status" aria-live="polite">
+        @if (success()) {
+          <h3>Você está na lista!</h3>
+          <p>Fique de olho no seu e-mail para receber o convite.</p>
+        }
+      </div>
+      @if (success()) {
+        <button #resetButton class="reset" type="button" (click)="reset()">Cadastrar outro e-mail</button>
+      } @else {
+        <form #form (submit)="submit($event, form)" (input)="error.set('')" [attr.aria-busy]="pending()">
+          <label for="waitlist-email">Seu e-mail</label>
+          <input #emailField type="email" autocomplete="email" id="waitlist-email" name="email" required
+                 pattern="[^@\s]+@[^@\s]+\.[^@\s]+" placeholder="voce@exemplo.com" [readOnly]="pending()" />
+          <fieldset [disabled]="pending()">
+            <legend>Qual celular você usa?</legend>
+            <div class="options">
+              <label><input type="radio" name="platform" value="android" required /> Android</label>
+              <label><input type="radio" name="platform" value="ios" required /> iPhone</label>
+            </div>
+          </fieldset>
+          <button type="submit" [disabled]="pending()">
+            {{ pending() ? 'Enviando inscrição…' : 'Entrar na lista de espera' }}
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </button>
+        </form>
+        <div class="error" role="alert">{{ error() }}</div>
+      }
+    </div>
+  </div>
+</section>
